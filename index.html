@@ -1997,13 +1997,13 @@ w.postMessage({wasm:b,code:$('sfjs').textContent},[b.buffer]);w.postMessage('uci
 chain=boot().catch(()=>{});
 /* libera los 99 MB del motor grande de la versión anterior */
 try{indexedDB.deleteDatabase('tw-motor')}catch(e){}
-function analyze(fen,depth,multi,elo,ms){const run=()=>new Promise((res,rej)=>{if(!sf)return rej();const lines=[];
-const t=setTimeout(()=>rej(),90000);sf.onerror=()=>{clearTimeout(t);rej()};
+function analyze(fen,depth,multi,elo,ms,solo){const run=()=>new Promise((res,rej)=>{if(!sf)return rej();const lines=[];
+const t=setTimeout(()=>rej(),600000);sf.onerror=()=>{clearTimeout(t);rej()};
 sf.onmessage=e=>{const s=String(e.data);
 const m=s.match(/multipv (\d+).*?score (cp|mate) (-?\d+).*? pv (.+)/);
 if(m){const n=+m[3];lines[m[1]-1]={score:m[2]==='cp'?n:(n>0?1:-1)*(10000-Math.abs(n)*10),mate:m[2]==='mate'?n:0,pv:m[4].split(' ')}}
 if(s.startsWith('bestmove')){clearTimeout(t);if(!lines.length)return rej();const r=lines.filter(Boolean);if(elo)r.best=s.split(' ')[1];res(r)}};
-sf.postMessage('setoption name UCI_LimitStrength value '+(!!elo&&elo<=3190));if(elo&&elo<=3190)sf.postMessage('setoption name UCI_Elo value '+elo);sf.postMessage('setoption name MultiPV value '+multi);sf.postMessage('position fen '+fen);sf.postMessage(elo?'go movetime '+ms:'go depth '+depth)});
+sf.postMessage('setoption name UCI_LimitStrength value '+(!!elo&&elo<=3190));if(elo&&elo<=3190)sf.postMessage('setoption name UCI_Elo value '+elo);sf.postMessage('setoption name MultiPV value '+multi);sf.postMessage('position fen '+fen);sf.postMessage((ms?'go movetime '+ms:'go depth '+depth)+(solo?' searchmoves '+solo.join(' '):''))});
 const p=chain.then(run);chain=p.catch(()=>{});return p}
 let game=new Chess(),me='w',sel=null,busy=false,gen=0,hint=[],ev=0;
 const obj=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
@@ -2176,7 +2176,7 @@ if(step)t=puntos(an[step])+' | '+t;say(t);draw();
 if(step){const it=items[step-1],c=CATS.find(c=>c[0]===it.tag),q=$('bd').querySelector(`[aria-label^="${moves[step-1].to}"]`);
 if(c&&q){q.style.boxShadow=`inset 0 0 0 99px ${c[3]}88`;const e=document.createElement('b');e.textContent=c[2];e.title=c[0];
 e.style.cssText=`position:absolute;top:-8%;right:-8%;width:44%;height:44%;display:grid;place-items:center;border-radius:50%;background:${c[3]};color:#fff;font:bold 3.6cqw/1 sans-serif;z-index:8;pointer-events:none;box-shadow:0 1px 3px #0008`;q.append(e)}}
-if(step&&moves[step-1].color===me)fx(items[step-1].tag,moves[step-1].to);else fx();
+if(step&&(moves[step-1].color===me||items[step-1].tag==='💎 Brillante'))fx(items[step-1].tag,moves[step-1].to);else fx();
 if(window.TWIMG){mood='revision';const img=new Image();img.src=pics['tw:revision']||TWIMG;img.alt='Twilight';$('av').replaceChildren(img)}}
 const LIBRO=['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O','e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O','e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7','e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5','e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4','e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5','e4 e5 Nf3 d6 d4 Nf6','e4 e5 Nc3 Nf6 f4 d5','e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5','e4 e5 f4 exf4 Bc4','e4 e5 f4 d5 exd5 e4',
 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7','e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5','e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6','e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7','e4 c5 c3 d5 exd5 Qxd5 d4','e4 c5 d4 cxd4 c3 dxc3 Nxc3',
@@ -2263,13 +2263,13 @@ function paint(){$('clk').textContent=tc[0]?`⏱ Twilight ${mmss(clk[me==='w'?'b
 setInterval(()=>{const now=Date.now(),dt=now-last;last=now;if(document.querySelector('#home:not([hidden])')||!tc[0]||over()||rev||!armed||!game.history().length||(teaching&&busy))return;const t=game.turn();clk[t]-=dt;if(clk[t]<=0){clk[t]=0;flag=t;gen++;busy=false;ended()}paint()},200);
 botMove=async function(g,lesson){busy=true;face('pensando');if(!lesson)say('Mmm… estoy pensando.');draw();
 try{let{d,mpv}=CFG[rival];if(tc[0]&&clk[me==='w'?'b':'w']<30000)d=Math.min(d,5);
-const fen0=game.fen(),legal=game.moves({verbose:true}),elo=ELO[rival],apurado=tc[0]&&clk[me==='w'?'b':'w']<30000,lines=await analyze(fen0,d,elo?1:mpv,elo,apurado?300:rival==='ra'?10000:rival==='ce'?400:1000);await new Promise(r=>setTimeout(r,60));if(g!==gen)return;
+const fen0=game.fen(),legal=game.moves({verbose:true}),elo=ELO[rival],apurado=tc[0]&&clk[me==='w'?'b':'w']<30000,lines=await analyze(fen0,d,elo?1:mpv,elo,apurado?300:TIEMPO[rival]??1000);await new Promise(r=>setTimeout(r,60));if(g!==gen)return;
 const best=lines[0].score;let[u,sc,why]=choose(lines,legal);
-if(false&&why!=='seguir mi apertura'&&lines[0].mate!==1){const x=await buscaBrillo(fen0,legal);if(g!==gen)return;if(x){u=x.u;sc=x.score;brillo=true;BRILLOS.add(fen0+u)}}
+let joya=false;if(rival==='sg'){const x=await buscaBrillo(fen0,legal,lines,apurado?150:400);if(g!==gen)return;if(x){u=x.u;sc=x.score;joya=true;BRILLOS.add(fen0+u);why=Math.random()<.1?'buscar algo brillante':''}}
 const pm=game.history({verbose:true}).pop(),m=game.move(obj(u));tick(m);ev=(me==='w'?-1:1)*best;busy=false;
 const line=react(pm,m,prev===null?0:best-prev,fen0,sc!==null&&best-sc<90);prev=sc;
 const extra=teaching?'':context()+(why&&Math.random()<.5?` Mi idea: ${why}.`:'');
-if(ended(lesson))return anim(m);face(feel(best));say((teaching?lesson+'Yo respondo con '+tr(m.san)+'.':line)+extra);draw();anim(m)}
+if(ended(lesson)){anim(m);if(joya)fx('💎 Brillante',m.to);return}face(feel(best));say((teaching?lesson+'Yo respondo con '+tr(m.san)+'.':line)+extra);draw();anim(m);if(joya)fx('💎 Brillante',m.to)}
 catch(e){console.error(e);if(g!==gen)return;busy=false;face('preocupada');say('No pude calcular mi jugada. Revisa tu conexión y pulsa “Nueva partida”.')}};
 ended=function(pre=''){if(!over())return false;busy=false;const k=flag?(flag===me?'victoria':'derrota'):game.in_checkmate()?(game.turn()===me?'victoria':'derrota'):'tablas';
 const keys=Object.keys(mem),r=k==='victoria'?'D':k==='derrota'?'V':'T';face(k);
@@ -2454,19 +2454,21 @@ function hangs(m){const x=new Chess(game.fen());x.move(m);return x.moves({verbos
 let pifias=0,brillo=false;
 /* el motor admite de 1320 a 3190 de Elo; los bots por debajo se debilitan con sus propios fallos */
 const ELO={tw:1800,cc:1800,ra:9999,ce:2500};
+/* milisegundos que piensa cada bot (1000 si no aparece; 0 = sin límite de tiempo, busca hasta su profundidad) */
+const TIEMPO={sg:600,tw:1300,tx:1300,ce:1300,rd:1300,ra:0};
 /* Rarity busca brillantes, pero solo los juega si son casi tan fuertes como la mejor jugada */
-async function buscaBrillo(fen,legal){const cand=legal.filter(m=>ofrece(fen,m));if(!cand.length)return;
-const l=await analyze(fen,13,6),wb=EP(l[0].score);
-for(const x of l){const m=cand.find(m=>UCI(m)===x.pv[0]);if(!m||l[0].score-x.score>0)continue;const otra=l.find(y=>y!==x);
-if(esBrillante(fen,m,wb,EP(x.score),otra?EP(otra.score):0))return{u:x.pv[0],score:x.score}}}
+/* segunda búsqueda solo entre los sacrificios, para valorarlos todos bien */
+async function buscaBrillo(fen,legal,lines,ms){const cand=legal.filter(m=>ofrece(fen,m));if(!cand.length||lines[0].mate===1)return;
+const l=await analyze(fen,0,cand.length,undefined,ms,cand.map(UCI)),wb=EP(Math.max(lines[0].score,l[0].score));
+const x=l.find(x=>cand.some(m=>UCI(m)===x.pv[0])&&(x.mate>0||wb-EP(x.score)<=.05&&EP(x.score)>=.45));
+if(x)return{u:x.pv[0],score:x.score}}
 /* Trixie: trucos siempre que pueda. Starlight: sacrificios siempre que pueda, cueste lo que cueste */
 function especial(lines,legal){const fen=game.fen(),previa=game.history({verbose:true}).pop();
 if(lines[0].mate===1)return[lines[0].pv[0],lines[0].score,''];
 const cand=lines.map(l=>({l,m:legal.find(m=>UCI(m)===l.pv[0])})).filter(x=>x.m),sale=(x,why)=>[x.l.pv[0],x.l.score,why];
-if(rival==='sg'){const bri=cand.find(x=>ofrece(fen,x.m)&&esBrillante(fen,x.m,EP(lines[0].score),EP(x.l.score),EP((cand.find(y=>y!==x)||x).l.score)));
-if(bri)return sale(bri,Math.random()<.1?'buscar algo brillante':'');
+if(rival==='sg'){
 /* sin brillante: nivel 1300, sin regalar piezas */
-const sanas=cand.filter(x=>!ofrece(fen,x.m)),lista=sanas.length?sanas:cand,want=-55*Math.log(1-Math.random()),coste=x=>Math.abs(Math.min(250,lines[0].score-x.l.score)-want);
+const sanas=cand.filter(x=>!ofrece(fen,x.m)),lista=sanas.length?sanas:cand,want=-18*Math.log(1-Math.random()),coste=x=>Math.abs(Math.min(250,lines[0].score-x.l.score)-want);
 return sale(lista.reduce((p,x)=>coste(x)<coste(p)?x:p),'')}
 const trampas=cand.filter(x=>esTricky(fen,x.m,x.l.pv[1],previa)),ep=x=>EP(lines[0].score)-EP(x.l.score);
 const t=trampas.find(x=>ep(x)>.02&&ep(x)<=.1)||trampas.find(x=>ep(x)<=.2);
@@ -2833,7 +2835,7 @@ const count=()=>{try{return Object.keys(JSON.parse(localStorage.getItem('tw-puzz
 let open=RARITY_PUBLIC||count()>=15;
 Object.defineProperty(BOTS,'ra',{value:bot,enumerable:open,configurable:true});
 /* la trampa: marca 1 de Elo, juega con todo el motor y repertorio de Bobby Fischer */
-CFG.ra={d:15,mpv:2,mean:0,err:.00001};BOOK.ra={"w":["e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3","e4 e5 Nf3 Nc6 Bb5 Nf6 O-O","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 e6 Bb3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4","e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Bc4","e4 c5 Nf3 e6 d3 Nc6 g3 g6 Bg2 Bg7 O-O","e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3 bxc3 Ne7 a4","e4 e6 d4 d5 Nc3 Nf6 Bg5","e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4","e4 c6 Nc3 d5 Nf3 Bg4 h3","e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3","e4 Nf6 e5 Nd5 d4 d6 Nf3","e4 g6 d4 Bg7 Nc3 d6 f4"],"b":["e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Qd2 Qxb2 Rb1 Qa3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6","e4 c5 Nc3 d6 g3 g6 Bg2 Bg7","e4 c5 c3 Nf6 e5 Nd5 d4 cxd4","d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7","d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5","d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6","d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O","c4 g6 Nc3 Bg7 g3 Nf6","Nf3 Nf6 g3 g6 Bg2 Bg7"]};
+CFG.ra={d:22,mpv:2,mean:0,err:.00001};BOOK.ra={"w":["e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3","e4 e5 Nf3 Nc6 Bb5 Nf6 O-O","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 e6 Bb3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4","e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Bc4","e4 c5 Nf3 e6 d3 Nc6 g3 g6 Bg2 Bg7 O-O","e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3 bxc3 Ne7 a4","e4 e6 d4 d5 Nc3 Nf6 Bg5","e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4","e4 c6 Nc3 d5 Nf3 Bg4 h3","e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3","e4 Nf6 e5 Nd5 d4 d6 Nf3","e4 g6 d4 Bg7 Nc3 d6 f4"],"b":["e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Qd2 Qxb2 Rb1 Qa3","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6","e4 c5 Nc3 d6 g3 g6 Bg2 Bg7","e4 c5 c3 Nf6 e5 Nd5 d4 cxd4","d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7","d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5","d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6","d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O","c4 g6 Nc3 Bg7 g3 Nf6","Nf3 Nf6 g3 g6 Bg2 Bg7"]};
 menu();
 let told=count()>=15;
 addEventListener('puzzles',e=>{if(e.detail<15||told)return;told=true;Object.defineProperty(BOTS,'ra',{enumerable:true});menu();toast('💎 ¡Completaste los 15 puzzles! Desbloqueaste a Rarity en Rivales.',6000)})})();
