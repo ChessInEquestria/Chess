@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chess in Equestria</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chess in Equestria</title><meta name="color-scheme" content="only light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Fredoka:wght@400;600&amp;display=swap">
 <style>
 :root{--bg:#13282c;--panel:#1d3a3f;--ink:#f1eee2;--brass:#d9a94a;--l:#ece3f5;--d:#7a519f}
@@ -179,6 +179,85 @@ body.revisando[data-view=play] .col{width:min(100%,560px,max(280px,calc(100dvh -
 body.revisando[data-view=play] #rev>.tools{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:8px 8px calc(12px + env(safe-area-inset-bottom));background:#fff6fd;border-top:3px solid #c9a4ec;box-shadow:0 -6px 20px #2a125955}
 }
 @media(orientation:landscape) and (max-height:600px){body.revisando #rev>.tools{position:sticky;top:0;z-index:3;background:#fff6fd;padding:4px 0}}
+/* === Rediseño: libro de la amistad === */
+:root{--uva:#4a2366;--lila:#c9a4ec;--oro:#f2b83b;--rosa:#e0418f}
+.col,aside{background:linear-gradient(#fffdf8,#fbf1ff)!important;border:2px solid var(--oro)!important;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--lila),0 22px 48px #2a125955!important;color:var(--uva)}
+main{gap:30px;padding:8px 4px}.col{padding:16px}aside{padding:18px;scrollbar-width:thin;scrollbar-color:var(--lila) #0000}
+h1{font-size:1.45rem;text-align:center;color:#fff;background:linear-gradient(120deg,#6a3cb5,#a95fd0 55%,#e9559f);border:0;border-radius:18px;padding:12px;margin-bottom:14px;box-shadow:inset 0 0 0 2px #ffffff80,0 4px 0 #4a2366}
+.bot{gap:16px}#say{position:relative;font-size:1.02rem;line-height:1.5;padding:12px 16px;box-shadow:0 4px 0 #e6d3f7}
+#av{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--lila),0 6px 14px #5b2a8655}
+#cap{color:#76508f}.pl{padding:4px 10px;margin:4px 0;background:#f3e6ff;border-radius:14px;font-weight:600}
+.ck{background:#fff;border:2px solid var(--lila);border-radius:10px}.ck.on{background:var(--uva);color:#ffe58a;border-color:var(--oro)}
+#bd{border:8px solid #6a3cb5!important;border-image:none!important;border-radius:12px;box-shadow:0 0 0 3px var(--oro),0 12px 26px #2a125966}
+.sq{box-shadow:none}.sq:hover{filter:brightness(1.08)}
+#bar{width:14px;border:2px solid var(--oro)}#fill{background:linear-gradient(#fff,#ffd9ee)}
+button.a,label.a{min-height:42px;transition:filter .15s,translate .08s}
+.tools{gap:10px}.tools.seg{gap:0;padding:4px;background:#eedcfb;border-radius:999px}
+.tools.seg button.a{margin:0;box-shadow:none}.tools.seg button.a[aria-pressed=false]{background:none;border-color:#0000;box-shadow:none}
+.tools.act{grid-template-columns:1fr 1fr}.tools.act #new{grid-column:1/-1;font-size:1.15rem;background:linear-gradient(#5fd6c4,#1fa893);box-shadow:0 4px 0 #157566;text-shadow:0 1px 2px #0d5c50}
+.tools select{flex:1;min-height:42px;padding:8px 14px;background:#fff;color:var(--uva)}
+#hist{background:#fff;border:2px solid #e6d3f7;border-radius:16px;padding:4px;font-variant-numeric:tabular-nums}#hist:empty{display:none}#hist div{border-radius:10px;padding:5px 10px}
+details{border:2px solid #e2cdf5;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+.grp{box-shadow:0 6px 16px #5b2a8622}.tiles{gap:12px}.tile:hover{scale:1.08}
+.menu button{transition:translate .15s,filter .15s}.menu button:hover{translate:0 -3px;filter:brightness(1.06)}
+#promo{background:#2a1259cc}#promo>div{background:#fff6fd;border:3px solid var(--oro);border-radius:24px;padding:14px}
+#promo button{border:2px solid var(--lila);border-radius:16px;background:#fff;cursor:pointer}
+#toast{border-radius:999px!important;border:2px solid var(--oro)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+@media(max-width:1000px){main{gap:20px}.col{padding:10px}aside{padding:12px}}
+@media(max-width:600px){main{padding:5px 3px}.col{padding:7px}#bd{border-width:4px!important}.bot{gap:10px}.pl{margin:3px 0}}
+h1{margin-top:12px}.tools.act #resb{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* === Menú principal === */
+#home .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;width:min(100%,440px);align-content:center}
+#home .menu>*{grid-column:1/-1;justify-self:center}
+#home .menu h2{font:800 clamp(3.4rem,17vw,5.6rem)/.95 'Baloo 2',Fredoka,cursive;margin:0 0 3vh!important;color:#ffe066;-webkit-text-stroke:12px #3d1a6e;paint-order:stroke fill;text-shadow:0 6px 0 #e9559f,0 12px 0 #3d1a6e,0 22px 28px #1d0a45aa;rotate:-2deg}
+#home .menu h2 small{display:block;width:fit-content;margin:0 auto 6px;padding:2px 26px 4px;font-size:.4em;line-height:1.25;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 #7a1f5c;background:linear-gradient(#ff8fcb,#d93f8e);border:3px solid #fff;border-radius:999px;box-shadow:0 5px 0 #3d1a6e}
+#home .menu button{grid-column:auto;justify-self:stretch;width:auto!important;margin:0!important;min-height:92px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 1.15rem/1.15 Fredoka,sans-serif;color:#4a2366;background:linear-gradient(#fff,#f3e3ff);border:3px solid #fff;border-radius:24px;box-shadow:0 0 0 3px #f2b83b,0 8px 0 3px #6a3cb5,0 18px 24px #1d0a4577;text-shadow:none}
+#home .menu button::before{font-size:1.9rem;line-height:1.1}
+#home [data-t=bots]::before{content:'♞'}#home #puzo::before{content:'🧩'}#home [data-t=cfg]::before{content:'⚙️'}#home [data-t=me]::before{content:'👤'}
+#home .menu [data-t=bots]{grid-column:1/-1;flex-direction:row;gap:14px;min-height:84px;font-size:2.1rem;color:#fff;background:linear-gradient(#ff8fcb,#d93f8e);box-shadow:0 0 0 3px #f2b83b,0 9px 0 3px #8c2463,0 20px 28px #1d0a4588;text-shadow:0 3px 0 #7a1f5c}
+#home .menu [data-t=bots]::before{font-size:2.6rem}
+#home .menu button:last-of-type:not([data-t]):not(#puzo){grid-column:1/-1;min-height:62px}
+#home #puzo+button::before{content:'📅'}#home .menu button:last-of-type:not([data-t]):not(#puzo){flex-direction:row;gap:10px}#home .menu button:last-of-type:not([data-t]):not(#puzo)::before{content:'🔍';font-size:1.4rem}
+#home .menu button:hover{translate:0 -4px;filter:brightness(1.05)}#home .menu button:active{translate:0 3px}
+@media(max-height:700px){#home .menu button{min-height:66px}#home .menu button::before{font-size:1.4rem}#home .menu h2{font-size:3.4rem}}
+/* === Inicio rediseñado === */
+#home .menu{width:min(100%,400px);gap:12px}
+#home .menu h2{font:700 clamp(2.9rem,15vw,4.5rem)/1.05 Georgia,'Noto Serif','Times New Roman',serif;color:#ffe580;-webkit-text-stroke:10px #46217a;paint-order:stroke fill;text-shadow:0 5px 10px #2a125966;rotate:none;margin:0 0 4vh!important}
+#home .menu button{flex-direction:row!important;gap:10px;min-height:62px!important;padding:10px!important;font-size:1.15rem!important;color:#46217a!important;background:#fffaf0!important;border:3px solid #46217a!important;border-radius:18px!important;box-shadow:0 5px 0 #46217a!important;text-shadow:none!important}
+#home .menu button::before{font-size:1.4rem!important}
+#home .menu [data-t=bots]{min-height:76px!important;font-size:1.9rem!important;background:#ffe580!important}
+#home .menu button:active{box-shadow:0 2px 0 #46217a!important}
+/* === Botones 3D y móvil === */
+button.a,label.a{min-height:48px;padding:11px 20px;border:2px solid #fff!important;border-radius:16px!important;font-weight:700;background:linear-gradient(180deg,#ff9ed2,#e24f98 55%,#cc3a86);box-shadow:inset 0 2px 0 #ffffff80,0 5px 0 #8f2766,0 9px 14px #4a236640;text-shadow:0 1px 2px #6b1a4e;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:translate .08s,box-shadow .08s,filter .15s}
+button.a:active:not(:disabled),label.a:active{translate:0 4px;box-shadow:inset 0 2px 0 #ffffff80,0 1px 0 #8f2766,0 2px 5px #4a236640}
+button.a:disabled{filter:grayscale(.7);opacity:.55}
+button.a[aria-pressed=false]{background:linear-gradient(#fff,#f1e3ff);color:#53267f;text-shadow:none;box-shadow:0 5px 0 #b795dc}
+#jugar,.tools.act #new{min-height:58px;font-size:1.3rem;background:linear-gradient(#74e6d3,#1fa893 60%,#168a78);box-shadow:inset 0 2px 0 #ffffff80,0 5px 0 #0f6256,0 9px 14px #0d5c5040}
+.tools.seg button.a{box-shadow:none;border:0!important}
+#home .menu button{background:linear-gradient(#fff,#fff0c9)!important;box-shadow:inset 0 2px 0 #fff,0 6px 0 #46217a,0 11px 16px #2a125955!important;line-height:1.15;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#home .menu [data-t=bots]{background:linear-gradient(#fff3a8,#ffd23f 60%,#f5b51f)!important}
+#home .menu button:active{translate:0 4px;box-shadow:0 2px 0 #46217a!important}
+@media(max-width:1000px){
+body{-webkit-text-size-adjust:100%}
+input:not([type=range]):not([type=file]),select,textarea{min-height:48px;font-size:16px!important}
+input[type=range]{min-height:44px}
+input[type=file]::file-selector-button{min-height:40px;padding:6px 14px;margin-right:10px;border:2px solid #b795dc;border-radius:12px;background:#f1e3ff;color:#53267f;font-weight:700}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center}
+#puzl button{min-height:52px}
+body:not([data-view=play]) aside>section>button.a,body:not([data-view=play]) aside #jugar{width:100%;margin-top:8px}
+#home{padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+#home .menu footer~*{min-width:0}
+}
+/* === Menú: mismo color y más compacto === */
+:root{color-scheme:only light}
+#home .menu{width:min(100%,340px);gap:10px 10px}
+#home .menu button,#home .menu [data-t=bots]{background:linear-gradient(#fff3a8,#ffd23f 60%,#f5b51f)!important;color:#46217a!important}
+#home .menu button{min-height:50px!important;padding:6px 8px!important;font-size:1rem!important;border-radius:15px!important}
+#home .menu button::before{font-size:1.15rem!important}
+#home .menu [data-t=bots]{min-height:60px!important;font-size:1.5rem!important}
+#home .menu [data-t=bots]::before{font-size:1.8rem!important}
 </style></head><body><div id="boot" role="status">Chess in Equestria<br><small style="font-size:1rem">Cargando…</small></div><main>
 <div class="col">
 <div class="bot"><div id="av">🙂</div><div id="say"></div></div>
@@ -2049,8 +2128,22 @@ const BRILLOS=new Set;
 function ofrece(fen,m){const c=new Chess(fen);c.move({from:m.from,to:m.to,promotion:m.promotion});const got=V[m.captured]||0;
 return c.moves({verbose:true}).some(x=>{if(!x.captured||!'nbrq'.includes(x.captured)||see(c,x.to)-got<2)return false;if(x.to===m.to)return true;
 const f=fen.split(' ');f[1]=f[1]==='w'?'b':'w';f[3]='-';return see(new Chess(f.join(' ')),x.to)<2})}
-/* brillante: (casi) la mejor, sacrifica una pieza, no quedas mal y sin ella no ganabas ya de sobra */
-function esBrillante(fen,m,wb,wa,otra){return wb-wa<=.02&&wa>=.45&&otra<.9&&new Chess(fen).moves().length>1&&ofrece(fen,m)}
+/* brillante: sacrificio real, (casi) la mejor, no evidente, sin ir ya ganando y que deje al rival casi perdido.
+   Devuelve el motivo, o '' si no es brillante. linea = continuación que empieza con la respuesta rival. */
+function esBrillante(fen,m,wb,wa,otra,linea,mate,prev){
+const antes=new Chess(fen);
+if(wb-wa>.02||otra>=.85||antes.moves().length<=(antes.in_check()?2:1))return'';
+if(prev&&prev.captured&&m.captured&&prev.to===m.to)return'';/* recaptura: es evidente */
+if(!ofrece(fen,m))return'';
+if(mate)return'lleva a un mate forzado';
+if(wa>=.8)return(linea||[]).slice(0,7).some((x,i)=>i%2&&x[4])?'asegura una coronación':'deja una iniciativa casi imposible de frenar';
+/* jaque continuo: solo cuenta si salva una partida que sin él estaba mal */
+return otra<=.3&&wa>=.47&&jaqueContinuo(fen,m,linea)?'salva la partida con jaque continuo':''}
+function jaqueContinuo(fen,m,linea){const c=new Chess(fen);c.move({from:m.from,to:m.to,promotion:m.promotion});
+const vistas=new Set;let jaques=c.in_check()?1:0;
+for(let i=0;i<(linea||[]).length;i++){if(!c.move(obj(linea[i])))break;
+if(i%2){if(!c.in_check())return false;jaques++;const k=c.fen().split(' ').slice(0,4).join(' ');if(vistas.has(k))return jaques>=3;vistas.add(k)}}
+return jaques>=5}
 /* el "por qué" de cada jugada, sacado de la línea del motor */
 const ART={p:'un peón',n:'un caballo',b:'un alfil',r:'una torre',q:'la dama'},EL={p:'el peón',n:'el caballo',b:'el alfil',r:'la torre',q:'la dama',k:'el rey'};
 function balance(fen,linea){const c=new Chess(fen),yo=c.turn(),g=[],d=[];let u=null;
@@ -2091,14 +2184,14 @@ if(['d4','d5','e4','e5'].includes(m.to))return'ocupa el centro';
 const cuenta=(f,sq)=>{const p=f.split(' ');p[1]=m.color;p[3]='-';return new Chess(p.join(' ')).moves({square:sq}).length};
 if(cuenta(after,m.to)>cuenta(antes.fen(),m.from)+1)return'deja '+EL[m.piece]+' mucho más activa'.replace('activa',/^(q|r)$/.test(m.piece)?'activa':'activo');
 return'mantiene la posición sin regalar nada'}
-function explain(fen,mv,a,b){const c=new Chess(fen);c.move({from:mv.from,to:mv.to,promotion:mv.promotion});
+function explain(fen,mv,a,b,prev){const c=new Chess(fen);c.move({from:mv.from,to:mv.to,promotion:mv.promotion});
 const head=/[kq]/.test(mv.flags)?`Enrocaste (${tr(mv.san)}).`:`Moviste ${TU(mv.piece)} de ${mv.from} a ${mv.to} (${tr(mv.san)}).`;
 const u=UCI(mv),isBest=a.pv[0]===u,mate=c.in_checkmate(),wb=EP(a.score);
 const after=mate?10000:isBest?a.score:a.alt!==undefined&&a.altu===u?a.alt:b?-b.score:0,wa=EP(after);
 const ep=isBest||mate?0:Math.max(0,wb-wa),loss=Math.max(0,a.score-after);
 let tag=isBest||mate||ep<=.001?'⭐ La mejor':ep<=.02?'✅ Excelente':ep<=.05?'👍 Buena':ep<=.1?'🤨 Imprecisión':ep<=.2?'❌ Error':'💥 Error grave';
 const otra=isBest?(a.alt===undefined?0:EP(a.alt)):wb;
-const brillo=BRILLOS.has(fen+u)||esBrillante(fen,mv,wb,wa,otra);if(brillo)tag='💎 Brillante';
+const motivo=esBrillante(fen,mv,wb,wa,otra,b?b.pv:a.pv.slice(1),!!((b&&b.mate<0)||(isBest&&a.mate>0)),prev),brillo=!!motivo;if(brillo)tag='💎 Brillante';
 /* perder material en un intercambio: un peón es imprecisión; 2 puntos o más, error */
 let mat=false,epf=ep;
 if(!brillo&&!mate&&!(b&&b.mate<0)){const linea=[mv,...(b&&b.pv||[])],real=balance(fen,linea).neto;
@@ -2113,7 +2206,7 @@ const r=b&&b.pv[0],x=r&&c.move(obj(r));if(x){bad.push('la respuesta fuerte es '+
 t+='\nEl problema: '+(bad.join('; ')||'tus piezas quedan menos activas o más expuestas')+'.'}
 else if(!good.length)t+='\nMantiene tu posición sólida sin conceder nada importante.';
 if(!isBest&&epf>.02){const x=new Chess(fen).move(obj(a.pv[0]));if(x){const w=ideas(fen,x);t+='\nMejor era '+tr(x.san)+(w.length?', porque así '+w.join(' y '):'')+'.'}}
-if(brillo)t+='\nSacrificas una pieza y la posición lo justifica.';
+if(brillo)t+='\nSacrificio brillante: entregas material y '+motivo+'.';
 const d=targets(c.fen(),mv.to,mv.color);if(d.length>1)t+='\nTáctica: ataque doble sobre '+d.join(' y ')+'.';
 if(b){const s=mv.color==='w'?after:-after;t+='\nEvaluación: '+(Math.abs(s)>9000?'mate a la vista':(s>0?'+':'')+(s/100).toFixed(1)+(Math.abs(s)<50?' (igualada)':s>0?' (mejor las blancas)':' (mejor las negras)'))}
 return{tag,why,mat,ep:epf,loss,wb,wa,sac:brillo,text:t}}
@@ -2189,7 +2282,7 @@ for(const m of moves){c.move({from:m.from,to:m.to,promotion:m.promotion});fens.p
 rev={};face('pensando');
 try{an=await evalGame(fens,(i,n)=>{say(`Revisando la partida… ${i}/${n}`);toast(`Revisando la partida… ${i}/${n}`)},g);if(!an)return}
 catch(e){if(g===gen){rev=null;say('No pude revisar la partida. Comprueba tu conexión y vuelve a intentarlo.');toast('No pude revisar la partida. Comprueba tu conexión y vuelve a intentarlo.',5000)}return}
-const items=moves.map((m,i)=>explain(fens[i],m,an[i],an[i+1]));
+const items=moves.map((m,i)=>explain(fens[i],m,an[i],an[i+1],moves[i-1]));
 genials(items,moves,fens,an);const libro=jugadasDeLibro(moves);items.slice(0,libro).forEach((it,i)=>Object.assign(it,{op:apertura(moves.slice(0,i+1)),tag:'📖 Libro',loss:0,ep:0,sac:false,text:'📖 Libro. Moviste '+tr(moves[i].san)+'.\nSigue la teoría de aperturas.'}));
 const win=s=>100/(1+Math.exp(-.00368*s));
 const acc=col=>{const l=moves.map((m,i)=>m.color===col?i<libro?100:Math.max(0,Math.min(100,103.17*Math.exp(-.0435*Math.max(0,win(an[i].score)-win(-an[i+1].score)))-3.17)):null).filter(x=>x!==null);return l.length?Math.round(l.reduce((a,b)=>a+b)/l.length)+'%':'—'};
@@ -2265,7 +2358,7 @@ botMove=async function(g,lesson){busy=true;face('pensando');if(!lesson)say('Mmm�
 try{let{d,mpv}=CFG[rival];if(tc[0]&&clk[me==='w'?'b':'w']<30000)d=Math.min(d,5);
 const fen0=game.fen(),legal=game.moves({verbose:true}),elo=ELO[rival],apurado=tc[0]&&clk[me==='w'?'b':'w']<30000,lines=await analyze(fen0,d,elo?1:mpv,elo,apurado?300:TIEMPO[rival]??1000);await new Promise(r=>setTimeout(r,60));if(g!==gen)return;
 const best=lines[0].score;let[u,sc,why]=choose(lines,legal);
-let joya=false;if(rival==='sg'){const x=await buscaBrillo(fen0,legal,lines,apurado?150:400);if(g!==gen)return;if(x){u=x.u;sc=x.score;joya=true;BRILLOS.add(fen0+u);why=Math.random()<.1?'buscar algo brillante':''}}
+let joya=false;if(rival==='sg'){const x=await buscaBrillo(fen0,legal,lines,apurado?150:400);if(g!==gen)return;if(x){u=x.u;sc=x.score;{const mv=legal.find(m=>UCI(m)===x.u),alt=lines.find(l=>l.pv[0]!==x.u),w=EP(x.score);joya=!!esBrillante(fen0,mv,EP(Math.max(best,x.score)),w,alt?EP(alt.score):0,x.pv,x.mate>0,game.history({verbose:true}).pop())}why=Math.random()<.1?'buscar algo brillante':''}}
 const pm=game.history({verbose:true}).pop(),m=game.move(obj(u));tick(m);ev=(me==='w'?-1:1)*best;busy=false;
 const line=react(pm,m,prev===null?0:best-prev,fen0,sc!==null&&best-sc<90);prev=sc;
 const extra=teaching?'':context()+(why&&Math.random()<.5?` Mi idea: ${why}.`:'');
@@ -2461,14 +2554,14 @@ const TIEMPO={sg:600,tw:1300,tx:1300,ce:1300,rd:1300,ra:0};
 async function buscaBrillo(fen,legal,lines,ms){const cand=legal.filter(m=>ofrece(fen,m));if(!cand.length||lines[0].mate===1)return;
 const l=await analyze(fen,0,cand.length,undefined,ms,cand.map(UCI)),wb=EP(Math.max(lines[0].score,l[0].score));
 const x=l.find(x=>cand.some(m=>UCI(m)===x.pv[0])&&(x.mate>0||wb-EP(x.score)<=.05&&EP(x.score)>=.45));
-if(x)return{u:x.pv[0],score:x.score}}
+if(x)return{u:x.pv[0],score:x.score,pv:x.pv.slice(1),mate:x.mate}}
 /* Trixie: trucos siempre que pueda. Starlight: sacrificios siempre que pueda, cueste lo que cueste */
 function especial(lines,legal){const fen=game.fen(),previa=game.history({verbose:true}).pop();
 if(lines[0].mate===1)return[lines[0].pv[0],lines[0].score,''];
 const cand=lines.map(l=>({l,m:legal.find(m=>UCI(m)===l.pv[0])})).filter(x=>x.m),sale=(x,why)=>[x.l.pv[0],x.l.score,why];
 if(rival==='sg'){
 /* sin brillante: nivel 1300, sin regalar piezas */
-const sanas=cand.filter(x=>!ofrece(fen,x.m)),lista=sanas.length?sanas:cand,want=-18*Math.log(1-Math.random()),coste=x=>Math.abs(Math.min(250,lines[0].score-x.l.score)-want);
+const sanas=cand.filter(x=>!ofrece(fen,x.m)),lista=sanas.length?sanas:cand,want=-85*Math.log(1-Math.random()),coste=x=>Math.abs(Math.min(300,lines[0].score-x.l.score)-want);
 return sale(lista.reduce((p,x)=>coste(x)<coste(p)?x:p),'')}
 const trampas=cand.filter(x=>esTricky(fen,x.m,x.l.pv[1],previa)),ep=x=>EP(lines[0].score)-EP(x.l.score);
 const t=trampas.find(x=>ep(x)>.02&&ep(x)<=.1)||trampas.find(x=>ep(x)<=.2);
@@ -2489,7 +2582,7 @@ stats();
 start();
 </script><script>
 {const home=document.createElement('div');home.id='home';
-home.innerHTML='<div class="menu"><h2>Chess in Equestria</h2><button class="a" data-t="bots">Jugar</button><button class="a" data-t="cfg">Ajustes</button><button class="a" data-t="me">Perfil</button></div>';
+home.innerHTML='<div class="menu"><h2>Chess in<br>Equestria</h2><button class="a" data-t="bots">Jugar</button><button class="a" data-t="cfg">Ajustes</button><button class="a" data-t="me">Perfil</button></div>';
 document.body.append(home);
 home.onclick=e=>{const k=e.target.dataset.t;if(!k)return;home.hidden=true;document.querySelector(`[data-tab="${k}"]`).click();
 if(matchMedia('(max-width:1000px)').matches)document.querySelector('aside').scrollIntoView()};
@@ -2681,7 +2774,7 @@ async function summary(k){const g=gen,moves=game.history({verbose:true}),c=new C
 for(const m of moves){c.move({from:m.from,to:m.to,promotion:m.promotion});fens.push(c.fen())}
 st.innerHTML='';bub.textContent='Contando tus jugadas…';
 try{const an=await evalGame(fens,(i,n)=>{if(g===gen)bub.textContent=`Contando tus jugadas… ${Math.round(i*100/n)}%`},g);if(!an)return;
-const items=moves.map((m,i)=>explain(fens[i],m,an[i],an[i+1]));genials(items,moves,fens,an);
+const items=moves.map((m,i)=>explain(fens[i],m,an[i],an[i+1],moves[i-1]));genials(items,moves,fens,an);
 const libro=jugadasDeLibro(moves);items.slice(0,libro).forEach(it=>{it.tag='📖 Libro'});
 const n={};items.forEach((it,i)=>{if(moves[i].color===me)n[it.tag]=(n[it.tag]||0)+1});
 const top=[...ORDER.filter(([t])=>n[t]),...ORDER.slice(4).filter(([t])=>!n[t])].slice(0,3);
@@ -2809,7 +2902,7 @@ const hoy=async()=>{try{const x=await(await fetch('https://lichess.org/api/puzzl
 for(const a of m)if(!g.move(a))throw 0;const fen=g.fen(),u=g.move(ult);
 return[x.puzzle.id,fen,[u.from+u.to+(u.promotion||''),...x.puzzle.solution].join(' '),x.puzzle.rating,'Puzzle del día']}
 catch(e){const p=P[Math.floor(Date.parse(fecha())/864e5)%P.length];return[p[0],p[1],p[2],p[3],'Repaso del día (sin conexión)']}};
-const dbtn=document.createElement('button');dbtn.className='a';dbtn.textContent='📅 Puzzle de hoy';btn.after(dbtn);
+const dbtn=document.createElement('button');dbtn.className='a';dbtn.textContent='Puzzle de hoy';btn.after(dbtn);
 dbtn.onclick=async()=>{dbtn.disabled=true;day=await hoy();dbtn.disabled=false;if(home.hidden)return;home.hidden=true;root.hidden=false;open(-1)};
 q('puzr').onclick=()=>open(i);q('puzn').onclick=()=>open((i+1)%P.length)})();
 </script>
